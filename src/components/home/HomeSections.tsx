@@ -1,43 +1,8 @@
 import { Mail, Phone } from "lucide-react";
-import { clients } from "@/content/company";
 import { contact } from "@/content/site";
-import { services } from "@/content/services";
-import { categoryLabel, getProject } from "@/content/projects";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
-import { CapabilityIndex } from "./CapabilityIndex";
-import { Momentum } from "./Momentum";
-import { WorkReel } from "./WorkReel";
-
-// Server-side adapters: the home scenes are client components, so they get
-// only the plain data they render rather than the whole content modules.
-
-// Verified projects with photographs large enough to fill the screen,
-// spanning residential, industrial steel and plant work.
-const reelSlugs = ["sarjyotishis-wada", "industrial-shed-corlim-idc", "hvac-plant-binani", "villas-at-parra"];
-
-export function SelectedWork() {
-  const items = reelSlugs.map((slug) => {
-    const p = getProject(slug);
-    if (!p) throw new Error(`Unknown reel project ${slug}`);
-    const meta = [...p.categories.slice(0, 2).map((c) => categoryLabel[c]), p.location].filter(Boolean).join(" · ");
-    const credit = p.client ? `Client: ${p.client}` : p.architect ? `Architect: ${p.architect}` : undefined;
-    return { slug: p.slug, name: p.name, image: { src: p.images[0].src, alt: p.images[0].alt }, meta, credit };
-  });
-  return <WorkReel items={items} />;
-}
-
-export function Capabilities() {
-  const items = services.flatMap((s) => (s.image ? [{ id: s.id, title: s.title, href: s.href, summary: s.summary, image: { src: s.image.src, alt: s.image.alt } }] : []));
-  return <CapabilityIndex items={items} />;
-}
-
-export function TrustedBy() {
-  return (
-    <Momentum logos={clients.map((l) => ({ name: l.name, src: l.image.src, alt: l.image.alt, width: l.image.width, height: l.image.height }))} />
-  );
-}
 
 export function ContactCTA({
   title = "Have a structure to design?",

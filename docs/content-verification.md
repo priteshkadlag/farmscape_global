@@ -18,7 +18,7 @@ Edit the values in `src/content/` (file names given in brackets).
 | 4 | **Facebook page** | Header links `facebook.com/formscapeglobal`; footer links `facebook.com/nfaengineers`. | Uses `formscapeglobal`. [`site.ts`] |
 | 5 | **LinkedIn / Instagram / X** | LinkedIn is Mr. Fatania’s personal profile; Instagram is `nayanfatania_associates` (old brand); X is `nayn0507`. | Kept as-is. Replace with company accounts if they exist. [`site.ts`] |
 | 6 | **Years of experience** | About: “extensive experience of six years in a consultancy firm”. CEO bio: “industry experience of 9 years”. | Both kept in their original context. Confirm both are current. [`company.ts`] |
-| 7 | **Home-page counters** | “0+ Completed Projects”, “0+ Years of Experience” (numbers never rendered). | Omitted. Add confirmed figures to `stats` to display them. [`site.ts`] |
+| 7 | **Home-page counters** | “0+ Completed Projects”, “0+ Years of Experience” (numbers never rendered). | Now shown: 75+ completed projects, 2M sq. ft., 9+ years — taken from the company film (YouTube `S2B9tCRsDvo`, 1:32). Confirm they are current. [`site.ts`] |
 | 8 | **Value-engineering figures** | “35% of building cost and ~80% of infrastructure cost goes to structural work.” | Omitted per brief. Re-add only with a source. [`services.ts`] |
 | 9 | **Composite structures standard** | “Design services are offered as per IS.” (code number missing) | No standard shown. Add the IS code if one applies. [`services.ts`] |
 | 10 | **Office hours** | Not stated. | Hidden. Set `contact.officeHours` to show. [`site.ts`] |

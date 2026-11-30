@@ -9,32 +9,32 @@
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Graphite & concrete grey */
-  --color-ink: #25282b; /* Graphite */
-  --color-graphite: #2e3235;
-  --color-steel-800: #34383b;
-  --color-steel-700: #43484a;
-  --color-steel-600: #535957;
-  --color-steel-500: #656c6a;
-  --color-steel-400: #8a918f; /* Concrete Grey */
-  --color-steel-300: #b5bab8;
+  /* Brand slate & cool steel greys (Formscape Global logo, Nov 2026) */
+  --color-ink: #2e3b47; /* Brand Slate — logo wordmark and mark */
+  --color-graphite: #36444f;
+  --color-steel-800: #3a4855;
+  --color-steel-700: #475562;
+  --color-steel-600: #525e69;
+  --color-steel-500: #5f6b77; /* AA body text on ivory */
+  --color-steel-400: #87929c;
+  --color-steel-300: #b3bac0; /* AA body text on slate */
 
   /* Warm ivory & sand */
   --color-concrete-300: #c8c0af;
   --color-concrete-200: #ddd6c8;
   --color-concrete-100: #e8e3d8;
-  --color-paper: #f1ede4; /* Warm Ivory */
+  --color-paper: #f1ede4; /* Warm Ivory — logo on dark */
 
-  /* Accents. Lime is for dark surfaces; copper is for light ones.
-     `brand` is Oxide Copper deepened just enough for AA body text on ivory. */
+  /* Accent. Electric Lime is the logo accent: use it on slate surfaces and as
+     fills/rules. Lime text fails contrast on ivory, so `brand` is the same hue
+     deepened to an olive that passes AA (5.8:1) for text and links on ivory. */
   --color-lime: #c8f169; /* Electric Lime */
-  --color-copper: #b5643c; /* Oxide Copper */
-  --color-brand: #9e532c;
-  --color-brand-800: #5e3016;
-  --color-brand-700: #84441f;
-  --color-brand-500: #b5643c;
+  --color-brand: #4a6410;
+  --color-brand-800: #2c3c09;
+  --color-brand-700: #3f5a0c;
+  --color-brand-500: #5a7a14;
   --color-brand-300: #c8f169;
-  --color-brand-100: #f2e2d6;
+  --color-brand-100: #ecf5d2;
 
   --container-site: 88rem;
 
@@ -107,7 +107,7 @@ html.lenis body {
 
 /* Fine blueprint grid; colour comes from --grid-color */
 @utility bg-blueprint {
-  --grid-color: rgb(37 40 43 / 0.06);
+  --grid-color: rgb(46 59 71 / 0.06);
   background-image:
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
@@ -253,8 +253,8 @@ html.lenis body {
 
 /* Lightbox theme */
 .yarl__root {
-  --yarl__color_backdrop: rgb(30 32 35 / 0.97);
-  --yarl__thumbnails_container_background_color: rgb(30 32 35 / 0.97);
+  --yarl__color_backdrop: rgb(30 39 47 / 0.97);
+  --yarl__thumbnails_container_background_color: rgb(30 39 47 / 0.97);
   --yarl__thumbnails_thumbnail_active_border_color: var(--color-brand-300);
   --yarl__slide_title_font_family: var(--font-display);
 }
@@ -276,35 +276,11 @@ html.lenis body {
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Hero title sequence (components/home/Hero.tsx)
-   The title waits hidden until GSAP has staged its opening, so it never shows
-   and then re-animates. Gated on the intro script having run (JS is on) and
-   released if GSAP fails to load; reduced motion is never gated.
-   --------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  html[data-intro] .hero-cinematic:not([data-cinematic="off"]):not([data-ready]) [data-gate] {
-    visibility: hidden;
-  }
-}
-
 /* Outline type: stroke in the current text colour, hollow fill */
 @utility text-outline {
   -webkit-text-stroke: 1.5px currentColor;
   -webkit-text-fill-color: transparent;
 }
-
-/* ---------------------------------------------------------------------------
-   Home scenes (components/home/*). Each scene marks itself data-ready once its
-   GSAP choreography is live; without that the markup reads as a plain page.
-   --------------------------------------------------------------------------- */
-
-/* X-ray: the lens is a hole cut through the photograph */
-[data-ready] .xray-cut {
-  mask-image: radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 50%), transparent 99%, #000 100%);
-}
-.xray-lens { opacity: var(--ring, 0); }
-
 
 /* Film grain over the whole site — static, so it costs nothing per frame */
 body::after {

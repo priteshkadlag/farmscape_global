@@ -1,7 +1,7 @@
 {
   "/media/brand/formscape-global-logo.png": {
-    "width": 428,
-    "height": 100
+    "width": 600,
+    "height": 138
   },
   "/media/brand/formscape-global-logo-on-indigo.png": {
     "width": 718,
@@ -430,5 +430,13 @@
   "/media/brand/formscape-global-logo-white.png": {
     "width": 428,
     "height": 100
+  },
+  "/media/brand/formscape-global-logo-on-light.png": {
+    "width": 1200,
+    "height": 275
+  },
+  "/media/brand/formscape-global-logo-on-dark.png": {
+    "width": 1200,
+    "height": 275
   }
 }

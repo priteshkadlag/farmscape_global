@@ -84,5 +84,12 @@ export const mainNav: NavItem[] = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
-/** Optional home-page figures. The old site's counters rendered "0+"; publish only confirmed numbers. */
-export const stats: { value: string; label: string }[] = [];
+/**
+ * Home-page figures, as stated by the company in its own film "Formscape Global –
+ * Structuring the Future!" (YouTube S2B9tCRsDvo, at 1:32). Confirm they are current.
+ */
+export const stats: { value: number; suffix: string; label: string }[] = [
+  { value: 75, suffix: "+", label: "Completed projects" },
+  { value: 2, suffix: "M", label: "Sq. ft. engineered" },
+  { value: 9, suffix: "+", label: "Years of experience" },
+];

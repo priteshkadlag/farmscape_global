@@ -46,7 +46,7 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300",
-        solid ? "bg-paper/95 text-ink shadow-[0_1px_0_rgb(18_19_24/0.08)] backdrop-blur-md" : "on-dark bg-transparent text-paper",
+        solid ? "bg-paper/95 text-ink shadow-[0_1px_0_rgb(46_59_71/0.1)] backdrop-blur-md" : "on-dark bg-transparent text-paper",
       )}
     >
       <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-6">

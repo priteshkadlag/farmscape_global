@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { company } from "@/content/site";
+import { clients, directors, valuePillars } from "@/content/company";
+import { media } from "@/content/media";
+import { categoryLabel, getProject, statusLabel } from "@/content/projects";
+import { services } from "@/content/services";
+import { company, contact, stats } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { Hero } from "@/components/home/Hero";
-import { HomeIntro } from "@/components/home/HomeIntro";
-import { XRay } from "@/components/home/XRay";
-import { LoadPath } from "@/components/home/LoadPath";
-import { Finale } from "@/components/home/Finale";
-import { Capabilities, SelectedWork, TrustedBy } from "@/components/home/HomeSections";
+import { FilmHero, type FilmScene } from "@/components/home/FilmHero";
+import { Manifesto } from "@/components/home/Manifesto";
+import { Principles } from "@/components/home/Principles";
+import { ProjectsRail, type RailProject } from "@/components/home/ProjectsRail";
+import { ServicesIndex } from "@/components/home/ServicesIndex";
+import { Leadership } from "@/components/home/Leadership";
+import { ClientMarquee } from "@/components/home/ClientMarquee";
+import { VisitBand } from "@/components/home/VisitBand";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -17,23 +24,115 @@ export const metadata: Metadata = {
   title: { absolute: `${company.name} | Structural Engineering Consultants in Goa, India` },
 };
 
+const img = (src: string, alt: string) => {
+  const { src: s, alt: a } = media(src, alt);
+  return { src: s, alt: a };
+};
+
+// The opening film. Built from the sharpest photographs on file; swap these
+// for frames of clean drone/site footage when it is available.
+const scenes: FilmScene[] = [
+  { image: img("/media/services/structural-design-lattice-roof.jpg", "Steel lattice roof frame rising against the sky"), line: "" },
+  { image: img("/media/services/fabrication-drawings-steel-roof.jpg", "Steel roof rafters under erection"), line: "Every structure stands on a decision." },
+  { image: img("/media/team/formscape-global-site-team.jpg", "Formscape Global engineers reviewing drawings on site"), line: "We make it on paper. We prove it on site." },
+  { image: img("/media/methodology/residential-villa-completed.jpg", "A completed residential villa in Goa"), line: "Engineered to stand for generations." },
+];
+
+const railSlugs = [
+  "latambarcem-breweries-bicholim",
+  "exhaust-stack-tower-visakhapatnam",
+  "villa-at-siolim",
+  "kia-showroom-verna",
+  "structural-roof-mvr",
+  "serraulim-villa",
+  "goa-sintered-products-verna",
+  "industrial-shed-corlim-idc",
+];
+
+const railProjects: RailProject[] = railSlugs.map((slug) => {
+  const p = getProject(slug);
+  if (!p) throw new Error(`Unknown home project ${slug}`);
+  return {
+    slug: p.slug,
+    name: p.name,
+    meta: [categoryLabel[p.categories[0]], p.location].filter(Boolean).join(" · "),
+    status: p.status ? statusLabel[p.status] : undefined,
+    image: { src: p.images[0].src, alt: p.images[0].alt },
+  };
+});
+
+const principleImages = [
+  img("/media/methodology/steel-frame-erection.jpg", "Steel portal frames during erection"),
+  img("/media/methodology/industrial-building-under-construction.jpg", "Multi-storey industrial building under construction"),
+  img("/media/methodology/industrial-building-facade.jpg", "Completed industrial building with a glazed facade"),
+];
+
+const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
+
 /**
- * "The Invisible Intelligence" — the home page as a short film. Each scene's
- * effect carries its idea: the frame erecting (hero), seeing through the
- * building (X-ray), the load path (principles), proof (reel), the index,
- * momentum, and the Cantilever F built as a structure (finale).
+ * The home page as a short film: the opening is scrubbed like footage, then
+ * the page settles into calm, photo-led chapters — statement, principles,
+ * selected work, capabilities, people, clients and an invitation to visit.
  */
 export default function HomePage() {
+  const projectStat = stats.find((s) => s.label.toLowerCase().includes("projects"));
+
   return (
     <>
-      <HomeIntro />
-      <Hero />
-      <XRay />
-      <LoadPath />
-      <SelectedWork />
-      <Capabilities />
-      <TrustedBy />
-      <Finale />
+      <FilmHero title="Rethinking structural engineering." scenes={scenes} />
+
+      <Manifesto
+        eyebrow="Who we are"
+        statement="We are structural engineers from Goa who go beyond the expected — turning architectural vision into safe, efficient and lasting structures across India."
+        stats={stats}
+      />
+
+      <Principles
+        title="Built on three principles."
+        items={valuePillars.map((p, i) => ({ title: p.title, text: p.text, image: principleImages[i] }))}
+      />
+
+      <ProjectsRail items={railProjects} total={String(projectStat?.value ?? railProjects.length)} />
+
+      <ServicesIndex
+        items={services.map((s) => ({
+          id: s.id,
+          title: s.title,
+          summary: s.summary,
+          href: s.href,
+          image: s.image ? { src: s.image.src, alt: s.image.alt } : undefined,
+        }))}
+      />
+
+      <Leadership
+        image={img("/media/about/directors-at-office.jpg", "Lahira Salkar Fatania and Nayan Jivan Fatania at the Formscape Global office")}
+        directors={directors.map((d) => ({ name: d.name, role: d.role, line: firstSentence(d.biography[0]) }))}
+      />
+
+      <section className="py-28 sm:py-36" aria-labelledby="voices-title">
+        <div className="container-site">
+          <p className="eyebrow flex items-center gap-3 text-brand">
+            <span className="h-px w-8 bg-brand/50" aria-hidden="true" />
+            Testimonials
+          </p>
+          <h2 id="voices-title" className="mb-14 mt-5 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+            In our clients’ words.
+          </h2>
+          <TestimonialsSection />
+        </div>
+      </section>
+
+      <ClientMarquee
+        logos={clients.map((l) => ({ name: l.name, src: l.image.src, alt: l.image.alt, width: l.image.width, height: l.image.height }))}
+      />
+
+      <VisitBand
+        image={img("/media/projects/structural-roof-mvr-bambolim-1.jpg", "Steel roof structure at MVR, Bambolim")}
+        address={contact.address}
+        mapLink={contact.mapLink}
+        phoneDisplay={contact.phoneDisplay}
+        phoneHref={contact.phoneHref}
+      />
     </>
   );
 }
