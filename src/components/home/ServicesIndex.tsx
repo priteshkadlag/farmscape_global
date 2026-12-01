@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useState, type PointerEvent } from "react";
+import { RevealHeading } from "./RevealHeading";
 
 type ServiceRow = { id: string; title: string; summary: string; href: string; image?: { src: string; alt: string } };
 
@@ -38,18 +39,42 @@ export function ServicesIndex({ items }: { items: ServiceRow[] }) {
             <span className="h-px w-8 bg-brand/50" aria-hidden="true" />
             Capabilities
           </p>
-          <h2 id="services-title" className="mt-5 max-w-[12ch] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+          <RevealHeading id="services-title" className="mt-5 max-w-[12ch]">
             What we engineer.
-          </h2>
+          </RevealHeading>
           <p className="mt-6 max-w-sm text-lg text-steel-600">
             From the first structural concept to drawings a site team can build from — in concrete, steel and composite.
           </p>
         </div>
 
         <div className="relative lg:col-span-8" onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
-          <ul className="border-t border-ink/15">
+          <ul className="relative">
+            <m.span
+              className="absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden="true"
+            />
             {items.map((s, i) => (
-              <li key={s.id} className="border-b border-ink/15">
+              <m.li
+                key={s.id}
+                className="relative"
+                initial={reduce ? false : { opacity: 0, x: -32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: (i % 4) * 0.06 }}
+              >
+                {/* Each row's rule draws itself from the left as the row arrives */}
+                <m.span
+                  className="absolute inset-x-0 bottom-0 h-px origin-left bg-ink/15"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 + (i % 4) * 0.06 }}
+                  aria-hidden="true"
+                />
                 <Link
                   href={s.href}
                   onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
@@ -68,7 +93,7 @@ export function ServicesIndex({ items }: { items: ServiceRow[] }) {
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </Link>
-              </li>
+              </m.li>
             ))}
           </ul>
 

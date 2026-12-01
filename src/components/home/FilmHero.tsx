@@ -96,7 +96,7 @@ export function FilmHero({ title, scenes }: { title: string; scenes: FilmScene[]
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/85 via-ink/15 to-ink/45" aria-hidden="true" />
 
       <div className="container-site absolute inset-x-0 bottom-0 pb-24 sm:pb-28">
-        <div className="grid">
+        <div data-intro-rise className="grid">
           <h1
             id="film-title"
             data-title

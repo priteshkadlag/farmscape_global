@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { clients, directors, valuePillars } from "@/content/company";
+import { aboutCopy, clients, directors, testimonials, valuePillars } from "@/content/company";
 import { media } from "@/content/media";
 import { categoryLabel, getProject, statusLabel } from "@/content/projects";
-import { services } from "@/content/services";
+import { services, workflow } from "@/content/services";
 import { company, contact, stats } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
+import { HomeIntro } from "@/components/home/HomeIntro";
 import { FilmHero, type FilmScene } from "@/components/home/FilmHero";
 import { Manifesto } from "@/components/home/Manifesto";
 import { Principles } from "@/components/home/Principles";
@@ -13,7 +14,10 @@ import { ServicesIndex } from "@/components/home/ServicesIndex";
 import { Leadership } from "@/components/home/Leadership";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { VisitBand } from "@/components/home/VisitBand";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { TestimonialsGrid } from "@/components/home/TestimonialsGrid";
+import { ScrollProgress } from "@/components/home/ScrollProgress";
+import { VelocityBand } from "@/components/home/VelocityBand";
+import { ProcessStack } from "@/components/home/ProcessStack";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -79,6 +83,8 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeIntro />
+      <ScrollProgress />
       <FilmHero title="Rethinking structural engineering." scenes={scenes} />
 
       <Manifesto
@@ -90,6 +96,11 @@ export default function HomePage() {
       <Principles
         title="Built on three principles."
         items={valuePillars.map((p, i) => ({ title: p.title, text: p.text, image: principleImages[i] }))}
+      />
+
+      <VelocityBand
+        top={["Concrete", "Steel", "Composite", "Foundations"]}
+        bottom={["Design", "Proof checking", "Drawings", "Value engineering"]}
       />
 
       <ProjectsRail items={railProjects} total={String(projectStat?.value ?? railProjects.length)} />
@@ -104,23 +115,15 @@ export default function HomePage() {
         }))}
       />
 
+      <ProcessStack steps={workflow} />
+
       <Leadership
         image={img("/media/about/directors-at-office.jpg", "Lahira Salkar Fatania and Nayan Jivan Fatania at the Formscape Global office")}
+        intro={aboutCopy.philosophy}
         directors={directors.map((d) => ({ name: d.name, role: d.role, line: firstSentence(d.biography[0]) }))}
       />
 
-      <section className="py-28 sm:py-36" aria-labelledby="voices-title">
-        <div className="container-site">
-          <p className="eyebrow flex items-center gap-3 text-brand">
-            <span className="h-px w-8 bg-brand/50" aria-hidden="true" />
-            Testimonials
-          </p>
-          <h2 id="voices-title" className="mb-14 mt-5 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            In our clients’ words.
-          </h2>
-          <TestimonialsSection />
-        </div>
-      </section>
+      <TestimonialsGrid items={testimonials} />
 
       <ClientMarquee
         logos={clients.map((l) => ({ name: l.name, src: l.image.src, alt: l.image.alt, width: l.image.width, height: l.image.height }))}

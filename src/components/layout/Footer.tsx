@@ -1,64 +1,92 @@
-import Link from "next/link";
-import { Download, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { company, contact, socials } from "@/content/site";
-import { services } from "@/content/services";
-import { featuredProjects } from "@/content/projects";
+import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon, socialIcon } from "@/components/ui/icons";
 import { CopyrightYear } from "./CopyrightYear";
 import { Logo } from "./Logo";
-import { ScrollToTopButton } from "./ScrollToTopButton";
+import { FooterLink, FooterReveal, ScrollTopRing } from "./FooterMotion";
 
-const primary = [
-  { label: "Home", href: "/" },
+const links = [
   { label: "About Us", href: "/about-us" },
-  { label: "Structural Design Methodology", href: "/structural-design-methodology" },
+  { label: "Methodology", href: "/structural-design-methodology" },
   { label: "Bespoke Services", href: "/bespoke-services" },
+  { label: "Projects", href: "/projects" },
   { label: "Sample Drawings", href: "/sample-drawing" },
   { label: "Contact Us", href: "/contact-us" },
-  { label: "Request a Quote", href: "/request-a-quote" },
 ];
 
-const projectLinks = [
-  { label: "All Projects", href: "/projects" },
-  { label: "Ongoing Projects", href: "/projects/ongoing" },
-  { label: "Completed Projects", href: "/projects/completed" },
-  ...featuredProjects()
-    .slice(0, 4)
-    .map((p) => ({ label: p.name, href: `/projects/${p.slug}` })),
-];
-
-function Col({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h2 className="eyebrow mb-5 text-steel-400">{title}</h2>
-      {children}
-    </div>
-  );
-}
-
-const linkCls = "inline-flex min-h-9 items-center text-sm text-steel-300 transition-colors hover:text-white";
-
+/** Compact site footer: brand and call to action, key links, contact details, and a bottom bar. */
 export function Footer() {
   return (
     <footer className="on-dark relative overflow-hidden bg-ink text-paper">
-      <div className="bg-blueprint-dark absolute inset-0" aria-hidden="true" />
-      <div className="container-site relative pb-10 pt-20">
-        <div className="mb-10 flex justify-end">
-          <ScrollToTopButton />
-        </div>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      <div className="bg-blueprint-dark absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="container-site relative">
+        <FooterReveal className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+          <div className="sm:col-span-2 lg:col-span-5">
             <Logo light />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-steel-300">{company.shortDescription}</p>
-            <a
-              href={contact.companyProfilePdf}
-              className="mt-6 inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-sm transition-colors hover:border-white"
-              download
-            >
-              <Download className="size-4" aria-hidden="true" />
-              Company profile <span className="text-steel-400">(PDF, 7.5 MB)</span>
-            </a>
-            <ul className="mt-8 flex gap-2" aria-label="Social media">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel-300">{company.shortDescription}</p>
+            <ButtonLink href="/request-a-quote" variant="accent" magnetic className="mt-6 min-h-11 px-5 text-sm">
+              Request a Quote
+            </ButtonLink>
+          </div>
+
+          <nav aria-label="Footer" className="lg:col-span-3">
+            <h2 className="eyebrow mb-4 text-steel-400">Explore</h2>
+            <ul className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <FooterLink href={l.href}>{l.label}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-4">
+            <h2 className="eyebrow mb-4 text-steel-400">Get in touch</h2>
+            <ul className="grid gap-2 text-sm">
+              <li>
+                <a href={contact.phoneHref} className="flex min-h-9 items-center gap-3 font-display text-lg font-semibold tracking-tight transition-colors hover:text-lime">
+                  <Phone className="size-4 text-lime" aria-hidden="true" />
+                  {contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${contact.email}`} className="flex min-h-9 items-center gap-3 break-all text-steel-300 transition-colors hover:text-white">
+                  <Mail className="size-4 shrink-0 text-lime" aria-hidden="true" />
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center gap-3 text-steel-300 transition-colors hover:text-white">
+                  <WhatsAppIcon className="size-4 text-lime" />
+                  WhatsApp us
+                </a>
+              </li>
+              <li>
+                <a href={contact.mapLink} target="_blank" rel="noopener noreferrer" className="flex gap-3 pt-1 leading-relaxed text-steel-300 transition-colors hover:text-white">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+                  <address className="not-italic">{contact.address.lines.join(", ")}</address>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </FooterReveal>
+
+        {/* Right padding keeps the floating WhatsApp button clear of the back-to-top ring */}
+        <div className="flex flex-col gap-5 border-t border-white/10 py-6 pb-24 sm:flex-row sm:items-center sm:justify-between sm:pb-6 sm:pr-20">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-steel-400">
+            <p>
+              © <CopyrightYear /> {company.name}
+            </p>
+            <FooterLink href="/privacy-policy" small>
+              Privacy Policy
+            </FooterLink>
+            <FooterLink href="/terms" small>
+              Terms
+            </FooterLink>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <ul className="flex gap-2" aria-label="Social media">
               {socials.map((s) => {
                 const Icon = socialIcon[s.icon];
                 return (
@@ -67,7 +95,7 @@ export function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex size-11 items-center justify-center border border-white/15 text-steel-300 transition-colors hover:border-white hover:text-white"
+                      className="inline-flex size-10 items-center justify-center border border-white/15 text-steel-300 transition duration-300 hover:-translate-y-0.5 hover:border-lime hover:bg-lime hover:text-ink"
                     >
                       <Icon className="size-4" />
                       <span className="sr-only">{s.label} (opens in a new tab)</span>
@@ -76,91 +104,8 @@ export function Footer() {
                 );
               })}
             </ul>
+            <ScrollTopRing />
           </div>
-
-          <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
-            <Col title="Company">
-              <ul>
-                {primary.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={linkCls}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Col>
-            <Col title="Services">
-              <ul>
-                {services.map((s) => (
-                  <li key={s.id}>
-                    <Link href={s.href} className={linkCls}>
-                      {s.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Col>
-            <Col title="Projects">
-              <ul>
-                {projectLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={linkCls}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Col>
-          </div>
-        </div>
-
-        <div className="mt-16 grid gap-6 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          <address className="flex gap-3 text-sm not-italic leading-relaxed text-steel-300 lg:col-span-2">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden="true" />
-            <span>
-              {company.name}, {contact.address.lines.join(", ")}
-              <br />
-              <span className="text-steel-400">Landmark: {contact.address.landmark}</span>
-            </span>
-          </address>
-          <a href={contact.phoneHref} className="flex min-h-11 items-center gap-3 text-sm text-steel-300 hover:text-white">
-            <Phone className="size-4 text-brand-300" aria-hidden="true" />
-            {contact.phoneDisplay}
-          </a>
-          <div className="grid gap-1 text-sm">
-            <a href={`mailto:${contact.email}`} className="flex min-h-9 items-center gap-3 text-steel-300 hover:text-white">
-              <Mail className="size-4 text-brand-300" aria-hidden="true" />
-              {contact.email}
-            </a>
-            <a
-              href={contact.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-9 items-center gap-3 text-steel-300 hover:text-white"
-            >
-              <WhatsAppIcon className="size-4 text-brand-300" />
-              WhatsApp us
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CopyrightYear /> {company.name}. All rights reserved.
-          </p>
-          <ul className="flex gap-6">
-            <li>
-              <Link href="/privacy-policy" className="inline-flex min-h-9 items-center hover:text-white">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="inline-flex min-h-9 items-center hover:text-white">
-                Terms
-              </Link>
-            </li>
-          </ul>
         </div>
       </div>
     </footer>

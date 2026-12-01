@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
 import { useScrollScene } from "@/lib/scroll-scene";
+import { RevealHeading } from "./RevealHeading";
 
 type Principle = { title: string; text: string; image: { src: string; alt: string } };
 
@@ -54,9 +55,9 @@ export function Principles({ title, items }: { title: string; items: Principle[]
   return (
     <section ref={root} className="relative bg-white py-28 sm:py-36" aria-labelledby="principles-title">
       <div className="container-site">
-        <h2 id="principles-title" className="max-w-[16ch] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+        <RevealHeading id="principles-title" className="max-w-[16ch]">
           {title}
-        </h2>
+        </RevealHeading>
 
         <div className="mt-16 grid gap-16 lg:mt-24 lg:grid-cols-12 lg:gap-12">
           {/* Sticky photograph (large screens) */}

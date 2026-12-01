@@ -276,6 +276,25 @@ html.lenis body {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Home intro (components/home/HomeIntro.tsx). While the intro plays, the film
+   title waits; as the curtain lifts it rises into place. Applied to a wrapper
+   so it never fights the film's own GSAP opacity on the title.
+   --------------------------------------------------------------------------- */
+html[data-intro="play"]:not([data-intro-state]) [data-intro-rise] {
+  opacity: 0;
+}
+html[data-intro="play"][data-intro-state="reveal"] [data-intro-rise] {
+  animation: intro-rise 1.2s var(--ease-precise) both;
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+    filter: blur(10px);
+  }
+}
+
 /* Outline type: stroke in the current text colour, hollow fill */
 @utility text-outline {
   -webkit-text-stroke: 1.5px currentColor;

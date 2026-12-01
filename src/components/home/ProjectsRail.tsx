@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { useScrollScene } from "@/lib/scroll-scene";
+import { RevealHeading } from "./RevealHeading";
 
 export type RailProject = {
   slug: string;
@@ -62,9 +63,9 @@ export function ProjectsRail({ items, total }: { items: RailProject[]; total: st
             <span className="h-px w-8 bg-brand/50" aria-hidden="true" />
             Selected work
           </p>
-          <h2 id="work-title" className="mt-5 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+          <RevealHeading id="work-title" className="mt-5">
             Structures we stand behind.
-          </h2>
+          </RevealHeading>
         </div>
         <Link href="/projects" className="group hidden items-center gap-2 font-medium text-ink hover:text-brand sm:inline-flex">
           All projects

@@ -52,7 +52,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // Browser extensions add attributes to <html> and <body>; that is not a real mismatch.
+    // The home intro script sets data-intro on <html> before hydration, and browser extensions
+    // add attributes to <html> and <body>; neither is a real mismatch.
     <html lang="en-IN" className={`${manrope.variable} ${dmSans.variable} ${jetbrains.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-svh flex-col" suppressHydrationWarning>
         <a
